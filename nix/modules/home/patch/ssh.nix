@@ -2,14 +2,14 @@
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
-    matchBlocks = {
+    settings = {
       mini = {
-        hostname = "192.168.1.251";
-        user = "root";
+        HostName = "192.168.1.251";
+        User = "root";
       };
       dev = {
-        hostname = "192.168.1.252";
-        user = "patch";
+        HostName = "192.168.1.252";
+        User = "patch";
       };
     };
   };
