@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 
 
 #let
@@ -45,6 +45,22 @@
     programs.zsh = {
         enable = true;
         oh-my-zsh.enable = true;
+        profileExtra = lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
+            # Kiro CLI pre block.
+            [[ -f "$HOME/Library/Application Support/kiro-cli/shell/zprofile.pre.zsh" ]] && builtin source "$HOME/Library/Application Support/kiro-cli/shell/zprofile.pre.zsh"
+
+            # OrbStack CLI tools and integration.
+            [[ -f "$HOME/.orbstack/shell/init.zsh" ]] && source "$HOME/.orbstack/shell/init.zsh"
+
+            # Kiro CLI post block.
+            [[ -f "$HOME/Library/Application Support/kiro-cli/shell/zprofile.post.zsh" ]] && builtin source "$HOME/Library/Application Support/kiro-cli/shell/zprofile.post.zsh"
+
+            # Python 3.13 framework install.
+            [[ -d "/Library/Frameworks/Python.framework/Versions/3.13/bin" ]] && export PATH="/Library/Frameworks/Python.framework/Versions/3.13/bin:$PATH"
+
+            # Obsidian CLI.
+            [[ -d "/Applications/Obsidian.app/Contents/MacOS" ]] && export PATH="$PATH:/Applications/Obsidian.app/Contents/MacOS"
+        '';
         initContent = ''
             bindkey -e
             bindkey -v

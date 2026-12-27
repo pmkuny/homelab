@@ -1,6 +1,7 @@
 { ... }: {
   homebrew = {
     enable = true;
+    enableZshIntegration = true;
     taps = [
       "siderolabs/tap"
       "fluxcd/tap"
